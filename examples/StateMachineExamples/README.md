@@ -2,9 +2,9 @@
 
 **A reusable event-driven component, independent of the file-processing framework.**
 
-The library is a single [dependency-free .NET 10 project](../../src/FiniteStateMachine/FiniteStateMachine.csproj); its public generic [state machine](../../src/FiniteStateMachine/StateMachine.cs) works with any non-null state and event types. It has no knowledge of files, hosting, persistence, gates or networks. Its existing namespace is retained for source compatibility. Both examples, and the independently developed Worker Framework, reference the very same assembly.
+The library is a single [dependency-free .NET 10 project](../../src/FiniteStateMachine/FiniteStateMachine.csproj); its public generic [state machine](../../src/FiniteStateMachine/StateMachine.cs) works with any non-null state and event types. It has no knowledge of files, hosting, persistence, gates or networks. The library retains its namespace for source compatibility. Both examples and the worker framework reference the same assembly.
 
-The modern implementation revisits Bruce's [historical FiniteStateMachine repository](https://github.com/bruceanwyl/FiniteStateMachine). The old repository is a historical reference, not the code exercised here.
+Related source: [FiniteStateMachine (legacy .NET Framework implementation)](https://github.com/bruceanwyl/FiniteStateMachine). The examples below execute against the current .NET 10 library.
 
 ## 1. Turnstile
 

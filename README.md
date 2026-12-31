@@ -2,16 +2,18 @@
 
 **Reliable configurable background workers, with a deterministic state machine and recoverable file workflows.**
 
-A modern .NET 10 reconstruction of Bruce Anwyl's historical C# worker and finite-state-machine architecture, collaboratively developed with AI assistance under his direction. Everything here is independently implemented and uses entirely synthetic inventory files. The former commercial application, its binaries, configuration and data are not included.
+A configurable .NET 10 framework for reliable background file processing. A reusable state machine serialises events; the host manages worker scheduling, durable retries, recovery and content-addressed output. The demonstration uses synthetic inventory data.
+
+Architecture and design: Bruce Anwyl. Implementation and verification use AI-assisted development.
 
 This repository is a source snapshot for portfolio evaluation. It contains no private development history, original commercial implementation, credentials or operational data. No open-source license is granted; GitHub's public repository functionality permits viewing and forking.
 
-## Reviewer quick start
+## Architecture and verification at a glance
 
-**What this showcases:** separating orchestration and business logic, deterministic asynchronous state transitions, reliable local file processing, precise failure boundaries, and observable recovery.
+**Capabilities:** modular orchestration and transformation, ordered asynchronous state transitions, reliable local file processing, precise failure boundaries and observable recovery.
 
 - [Operations dashboard snapshot](docs/demo-snapshot.html) — download and open the actual generated HTML to see both workers, their configuration, job histories and state transitions. The dashboard explains the architecture and each test scenario above the live counters.
-- [Design decisions](docs/design.md) — why channels replace the old thread/monitor implementation, how the plugin architecture works, and exactly where the commit boundary is.
+- [Design decisions](docs/design.md) — channel-based event processing, the worker implementation contract and the publication commit boundary.
 - [Verification results](docs/verification.md) — 28 automated tests (10 independent state-machine tests and 18 worker tests), including 2,000 concurrent events; the ten-file integration run and restart evidence.
 - [Independent state machine examples](examples/StateMachineExamples/README.md) — turnstile and simulated connection watchdog, runnable without the worker host.
 - [State machine](src/FiniteStateMachine/StateMachine.cs), [worker host](src/WorkerFramework/Hosting/WorkerService.cs), [durable job store](src/WorkerFramework/JobStore/JobStore.cs), [application registration](src/WorkerDemo/Program.cs) — four useful code entry points.
@@ -118,6 +120,6 @@ The first test restore downloads the standard test packages from NuGet. No proje
 * A worker holds an exclusive local work-folder lease. Atomic same-filesystem rename claims inputs, job manifests are replaced atomically, retry state is persisted, and outputs are content-addressed. A crash **after publication** does not re-run the transformer. A crash **before publication** may re-run a deterministic transformation. Exactly-once external side effects, distributed locks and power-loss guarantees are deliberately not claimed.
 * All five worker folders must be disjoint, within one trusted local root, on the same filesystem. A producer must finish and rename input before it is visible to the configured mask. No public service, arbitrary uploaded executable or external customer integration is included.
 * Configuration selects a trusted implementation registered in code. Adding an implementation only requires implementing `IFileWorker` and registering its factory; file handling, scheduling and state monitoring stay in the framework.
-* The [design decisions](docs/design.md) record the migration from the historical threading approach and the trade-offs of a small standalone tool.
+* The [architecture and design rationale](docs/design.md) describes event ordering, publication boundaries, recovery and operational trade-offs.
 
 This is a portfolio demonstration and not a production release.
