@@ -1,0 +1,2 @@
+# Dashboard
+The host renders a real local HTML snapshot every second, using worker transitions and persisted manifests. Open dashboard.html from the data folder and press Refresh; expanding job rows displays the durable lifecycle. It is self-contained, responsive, HTML-escaped and read-only. No listening server, tunnel, exposed ports, external CSS or JavaScript dependencies. This is an intentionally small local operator tool, not a hosted multi-user administration application.

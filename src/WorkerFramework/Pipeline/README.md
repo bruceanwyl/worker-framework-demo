@@ -1,0 +1,2 @@
+# File pipeline
+One single-consumer pass scans and claims completed inbox files, recovers in-flight jobs, skips scheduled retries until due, invokes the selected pure transformer, commits content-addressed output, and archives or quarantines the claim. Maximum attempts and backoff are configured. Invalid input is never retried. Unanticipated programming/host failures bubble to the hosted supervisor rather than being falsely reported as successful. The host owns locking and polling; the transformer cannot move source files or publish outputs.

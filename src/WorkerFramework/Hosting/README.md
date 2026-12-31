@@ -1,0 +1,2 @@
+# Hosting
+.NET Generic Host supplies lifetime, logging, dependency injection and cancellation. Each configured worker has its own BackgroundService, single logical state-machine consumer and exclusive local work-directory lease. Polling is cancellable and workers do not require separate manually managed threads. The demo's monitor gives a thread-safe current-state snapshot; manifests are the durable audit log. This is a local single-owner filesystem model, not a distributed lease service.

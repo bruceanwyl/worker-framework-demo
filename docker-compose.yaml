@@ -1,0 +1,14 @@
+name: worker-framework-showcase
+services:
+  worker:
+    container_name: worker-framework-showcase_worker
+    build:
+      context: .
+      dockerfile: .docker/worker/worker.Dockerfile
+    image: worker-framework-showcase:local
+    user: "${WORKER_UID:-1000}:${WORKER_GID:-1000}"
+    network_mode: none
+    volumes:
+      - ./.data:/data
+    command: ["--DataRoot=/data"]
+    stop_grace_period: 15s

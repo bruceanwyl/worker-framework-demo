@@ -1,0 +1,2 @@
+# File jobs
+A job manifest records immutable identity and original filename, content key, attempts, due date, status and history. A transformer is intentionally pure and returns JSON; it never publishes or moves source files. The framework controls retries and durable publication. Exceptions distinguish transient failures from invalid inputs. An output is content-addressed per worker, so byte-identical drops deduplicate; different content creates a new output.
